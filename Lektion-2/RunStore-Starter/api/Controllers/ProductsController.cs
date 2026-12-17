@@ -70,5 +70,26 @@ namespace api.Controllers
             }
             return StatusCode(500);
         }
+
+        [HttpDelete("{id}")]
+        public async Task<ActionResult> DeleteProduct(int id)
+        {
+            var product = await repo.FindByIdAsync(new ProductSpecification(id));
+            if (product is not null)
+            {
+                repo.Delete(product);
+                if (await repo.SaveAllAsync())
+                {
+                    return NoContent();
+
+                }
+                else
+                {
+                    return StatusCode(500);
+                }
+
+            }
+            return NoContent();
+        }
     }
 }
